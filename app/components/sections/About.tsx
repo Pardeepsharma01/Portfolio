@@ -95,7 +95,7 @@ export const About = () => {
         { name: "Prompt Engineering", icon: <CiTextAlignJustify /> },
         { name: "GitHub Copilot", icon: <Code2 /> },
         { name: "AI-assisted Debugging", icon: <Sparkles /> },
-        { name: "Code Optimization with AI", icon: <Zap /> },
+        { name: "Code Boost with AI", icon: <Zap /> },
       ],
     },
   ];
