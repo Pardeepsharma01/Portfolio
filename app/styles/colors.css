@@ -1,0 +1,154 @@
+/* ==========================================================================
+   Portfolio Design Tokens — Centralized Color System
+   Theme: Espresso & Caramel (warm, dark, single-accent)
+   All UI colors flow through these tokens. Components reference only
+   the semantic names; never raw values directly.
+   ==========================================================================
+
+   Palette reference
+   ------------------
+   Espresso  #2B1D17   Mocha  #6B4A3A   Caramel  #C68A5A
+   Latte     #E7D6C1   Cream  #FAF6F0
+
+   
+   ========================================================================== */
+:root {
+
+  /* ── Background ── */
+  --bg-canvas: #080300;
+  /* root page backdrop, timeline node border */
+  --bg-pure: #080300;
+  /* Loader bg, Hero section bg (close to canvas, no seam) */
+
+  /* ── Surface ── */
+  --surface-card: #2B1D17;
+  /* nav drawer, cards (Espresso) */
+  --surface-elevated: #38271F;
+  /* elevated card layers, hover surfaces */
+
+  /* ── Brand — Primary (Caramel) ── */
+  --brand-primary: #C68A5A;
+  /* buttons, main accent fill */
+  --brand-primary-light: #D79C6C;
+  /* hover state */
+  --brand-primary-text: #D9A273;
+  /* links / accent text on dark */
+  --brand-primary-soft: #E7D6C1;
+  /* light highlights (Latte) */
+  --brand-primary-deep: #4A362B;
+  /* deep tint, subtle backgrounds */
+
+  /* ── Brand — Secondary (Deep Caramel, tone-on-tone) ── */
+  --brand-secondary: #A8693F;
+  --brand-secondary-light: #BC7D50;
+  --brand-secondary-text: #E0B88F;
+  --brand-secondary-soft: #EFE0CC;
+  --brand-secondary-deep: #3D2A20;
+
+  /* ── Accent — Cyan slot (Sand) ── */
+  --accent-cyan: #B08968;
+  --accent-cyan-surface: #8F6B4F;
+  --accent-cyan-text: #D4B896;
+  --accent-cyan-deep: #3A2A20;
+
+  /* ── Accent — Pink slot (Terracotta) ── */
+  --accent-pink: #C27A5E;
+  --accent-pink-surface: #A8634A;
+  --accent-pink-text: #DDA58F;
+
+  /* ── Text ── */
+  --text-primary: #FAF6F0;
+  /* headings (Cream) */
+  --text-body: #D8C8B4;
+  /* body copy */
+  --text-muted: #BFAA94;
+  /* paragraphs, secondary text */
+  --text-subtle: #8F7B68;
+  /* captions, footer */
+
+  /* ── Border ── */
+  --border-subtle: #3E2D24;
+  --border-medium: #5C4636;
+
+  /* ── Status ── */
+  --status-success: #8FBF8A;
+  --status-error: #E07A6A;
+
+  /* ── Glow / Raw RGBA & Hex (used in inline styles / SVG) ── */
+  --timeline-indigo: #C68A5A;
+  /* SVG linearGradient stopColor, Experience */
+  --timeline-purple: #D9A273;
+  /* SVG linearGradient stopColor, Experience */
+  --glow-indigo: rgba(198, 138, 90, 0.12);
+  /* Hero radial-gradient, inner (very soft) */
+  --glow-purple: rgba(198, 138, 90, 0.06);
+  /* Hero radial-gradient, outer (very soft) */
+  --glow-purple-shadow: rgba(198, 138, 90, 0);
+  /* Hero drop-shadow, switched off */
+
+}
+
+/* --------------------------------------------------------------------------
+   @theme inline — Tailwind Utility Mapping
+   Exposes every token as a Tailwind CSS utility so components can use
+   classes like:  bg-bg-canvas  text-text-muted  border-border-subtle
+                  from-brand-primary  to-brand-secondary  bg-status-success
+   -------------------------------------------------------------------------- */
+@theme inline {
+
+  /* Background */
+  --color-bg-canvas: var(--bg-canvas);
+  --color-bg-pure: var(--bg-pure);
+
+  /* Surface */
+  --color-surface-card: var(--surface-card);
+  --color-surface-elevated: var(--surface-elevated);
+
+  /* Brand — Primary */
+  --color-brand-primary: var(--brand-primary);
+  --color-brand-primary-light: var(--brand-primary-light);
+  --color-brand-primary-text: var(--brand-primary-text);
+  --color-brand-primary-soft: var(--brand-primary-soft);
+  --color-brand-primary-deep: var(--brand-primary-deep);
+
+  /* Brand — Secondary */
+  --color-brand-secondary: var(--brand-secondary);
+  --color-brand-secondary-light: var(--brand-secondary-light);
+  --color-brand-secondary-text: var(--brand-secondary-text);
+  --color-brand-secondary-soft: var(--brand-secondary-soft);
+  --color-brand-secondary-deep: var(--brand-secondary-deep);
+
+  /* Accent — Cyan */
+  --color-accent-cyan: var(--accent-cyan);
+  --color-accent-cyan-surface: var(--accent-cyan-surface);
+  --color-accent-cyan-text: var(--accent-cyan-text);
+  --color-accent-cyan-deep: var(--accent-cyan-deep);
+
+  /* Accent — Pink */
+  --color-accent-pink: var(--accent-pink);
+  --color-accent-pink-surface: var(--accent-pink-surface);
+  --color-accent-pink-text: var(--accent-pink-text);
+
+  /* Text */
+  --color-text-primary: var(--text-primary);
+  --color-text-body: var(--text-body);
+  --color-text-muted: var(--text-muted);
+  --color-text-subtle: var(--text-subtle);
+
+  /* Border */
+  --color-border-subtle: var(--border-subtle);
+  --color-border-medium: var(--border-medium);
+
+  /* Status */
+  --color-status-success: var(--status-success);
+  --color-status-error: var(--status-error);
+
+  /* Glow / Raw — exposed as CSS custom-property tokens (not Tailwind utilities;
+     used in inline style="" and SVG stopColor="" props, not class names) */
+  --color-timeline-indigo: var(--timeline-indigo);
+  --color-timeline-purple: var(--timeline-purple);
+  --color-glow-indigo: var(--glow-indigo);
+  --color-glow-purple: var(--glow-purple);
+  --color-glow-purple-shadow: var(--glow-purple-shadow);
+
+}
