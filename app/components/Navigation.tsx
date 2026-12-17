@@ -1,7 +1,7 @@
 "use client";
-import { motion, AnimatePresence } from 'framer-motion';
-import { useState, useEffect } from 'react';
-import { Menu, X } from 'lucide-react';
+import { motion, AnimatePresence } from "framer-motion";
+import { useState, useEffect } from "react";
+import { Menu, X } from "lucide-react";
 
 export const Navigation = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -11,24 +11,24 @@ export const Navigation = () => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 50);
     };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   // Body scroll band karo jab menu open ho
   useEffect(() => {
     if (isMobileMenuOpen) {
-      document.body.style.overflow = 'hidden';
+      document.body.style.overflow = "hidden";
     } else {
-      document.body.style.overflow = '';
+      document.body.style.overflow = "";
     }
   }, [isMobileMenuOpen]);
 
   const navItems = [
-    { name: 'About', href: '#about' },
-    { name: 'Work', href: '#work' },
-    { name: 'Experience', href: '#experience' },
-    { name: 'Contact', href: '#contact' },
+    { name: "About", href: "#about" },
+    { name: "Work", href: "#work" },
+    { name: "Experience", href: "#experience" },
+    { name: "Contact", href: "#contact" },
   ];
 
   return (
@@ -36,16 +36,17 @@ export const Navigation = () => {
       <motion.nav
         initial={{ y: -100 }}
         animate={{ y: 0 }}
-        transition={{ duration: 0.6, ease: 'easeOut' }}
+        transition={{ duration: 0.6, ease: "easeOut" }}
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
           isScrolled
-            ? 'bg-surface-card/80 backdrop-blur-xl border-b border-surface-elevated/50'
-            : 'bg-transparent'
+            ? "bg-surface-card/80 backdrop-blur-xl border-b border-surface-elevated/50"
+            : "bg-transparent"
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
           <motion.a
             href="#"
+            aria-label="Pardeep SharmaHome"
             className="text-2xl font-bold bg-linear-to-r from-brand-primary-text to-brand-secondary-text bg-clip-text text-transparent cursor-hover"
             whileHover={{ scale: 1.05 }}
           >
@@ -65,7 +66,7 @@ export const Navigation = () => {
                 <motion.span
                   className="absolute -bottom-1 left-0 h-0.5 bg-linear-to-r from-brand-primary to-brand-secondary"
                   initial={{ width: 0 }}
-                  whileHover={{ width: '100%' }}
+                  whileHover={{ width: "100%" }}
                   transition={{ duration: 0.3 }}
                 />
               </motion.a>
@@ -74,6 +75,13 @@ export const Navigation = () => {
 
           {/* Hamburger Button */}
           <motion.button
+            type="button"
+            aria-label={
+              isMobileMenuOpen
+                ? "Close navigation menu"
+                : "Open navigation menu"
+            }
+            aria-expanded={isMobileMenuOpen}
             className="md:hidden text-text-primary cursor-hover z-50 relative"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             whileTap={{ scale: 0.95 }}
@@ -120,10 +128,10 @@ export const Navigation = () => {
 
             {/* Half Drawer — right side se aayega */}
             <motion.div
-              initial={{ x: '100%' }}
+              initial={{ x: "100%" }}
               animate={{ x: 0 }}
-              exit={{ x: '100%' }}
-              transition={{ duration: 0.35, ease: 'easeInOut' }}
+              exit={{ x: "100%" }}
+              transition={{ duration: 0.35, ease: "easeInOut" }}
               className="fixed top-0 right-0 h-full w-3/4 max-w-xs z-50 bg-surface-card/95 backdrop-blur-xl border-l border-border-subtle/50 md:hidden flex flex-col"
             >
               {/* Drawer Header */}
@@ -132,6 +140,8 @@ export const Navigation = () => {
                   PS
                 </span>
                 <motion.button
+                  type="button"
+                  aria-label="Close navigation menu"
                   onClick={() => setIsMobileMenuOpen(false)}
                   whileTap={{ scale: 0.9 }}
                   className="text-text-muted hover:text-text-primary transition-colors"

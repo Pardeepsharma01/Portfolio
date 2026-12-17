@@ -2,6 +2,7 @@
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { useState, useRef, useEffect } from "react";
 import { ExternalLink } from "lucide-react";
+import Image from "next/image";
 
 interface Project {
   title: string;
@@ -20,7 +21,7 @@ const projects: Project[] = [
     description:
       "Personal portfolio showcasing projects, skills, and modern UI design.",
     tags: ["Next.js", "Tailwind", "Framer Motion"],
-    image: "/self1.png",
+    image: "/self1.webp",
     live: "https://pardeep-sharma-portfolio.vercel.app/",
     github: "https://github.com/Pardeepsharma01/Portfolio",
     featured: true,
@@ -40,7 +41,7 @@ const projects: Project[] = [
       "Framer Motion",
     ],
 
-    image: "/ISV.png",
+    image: "/ISV.webp",
 
     live: "https://internet-security-visualizer.vercel.app/",
     github: "https://github.com/Pardeepsharma01/Internet-security-visualizer",
@@ -59,7 +60,7 @@ const projects: Project[] = [
       "Redux",
       "Google OAuth",
     ],
-    image: "/velvetspark.png",
+    image: "/velvetspark.webp",
     featured: true,
     live: "https://velvet-spark.vercel.app",
     github: "https://github.com/Pardeepsharma01/Velvet-spark",
@@ -76,7 +77,7 @@ const projects: Project[] = [
       "TypeScript",
       "WebGL",
     ],
-    image: "/verna.png",
+    image: "/verna.webp",
     featured: true,
     live: "https://verna-genomics.vercel.app",
     github: "https://github.com/Pardeepsharma01/Verna-Genomics",
@@ -93,7 +94,7 @@ const projects: Project[] = [
       "Redux Toolkit",
       "Tailwind CSS",
     ],
-    image: "/craftume.png",
+    image: "/craftume.webp",
     featured: true,
     status: "Currently in active development",
     live: "https://craftume.vercel.app",
@@ -166,15 +167,21 @@ const ProjectCard = ({ project }: { project: Project }) => {
     >
       {/* Image */}
       <div className="relative overflow-hidden h-64">
-        <motion.img
-          src={project.image}
-          alt={project.title}
-          className="w-full h-full object-cover"
+        <motion.div
+          className="relative w-full h-full"
           initial={{ scale: 1.2 }}
           whileInView={{ scale: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
-        />
+        >
+          <Image
+            src={project.image}
+            alt={project.title}
+            fill
+            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+            className="object-cover"
+          />
+        </motion.div>
         <div className="absolute inset-0 bg-linear-to-t from-surface-card via-surface-card/50 to-transparent" />
       </div>
 
@@ -185,7 +192,9 @@ const ProjectCard = ({ project }: { project: Project }) => {
           <ExternalLink className="w-5 h-5 text-brand-secondary-text opacity-0 group-hover:opacity-100 transition-opacity" />
         </h3>
 
-        <p className="text-text-muted mb-4 text-justify">{project.description}</p>
+        <p className="text-text-muted mb-4 text-justify">
+          {project.description}
+        </p>
         {project.status && (
           <p className="text-brand-secondary-text text-sm font-medium italic mb-4">
             {project.status}
@@ -210,6 +219,7 @@ const ProjectCard = ({ project }: { project: Project }) => {
             href={project.live}
             target="_blank"
             rel="noopener noreferrer"
+            aria-label={`View live demo of ${project.title}`}
             className="px-4 py-2 text-sm font-medium bg-linear-to-r from-brand-primary-light to-brand-secondary-light text-text-primary rounded-lg"
           >
             Live Demo
@@ -219,6 +229,7 @@ const ProjectCard = ({ project }: { project: Project }) => {
             href={project.github}
             target="_blank"
             rel="noopener noreferrer"
+            aria-label={`View GitHub repository for ${project.title}`}
             className="px-4 py-2 text-sm font-medium border border-border-medium text-text-body rounded-lg"
           >
             GitHub
