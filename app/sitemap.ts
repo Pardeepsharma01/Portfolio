@@ -1,3 +1,5 @@
+// This file is for generating sitemap.xml to help search engines like Google discover and index the site's pages.
+
 import { MetadataRoute } from 'next';
 
 export default function sitemap(): MetadataRoute.Sitemap {

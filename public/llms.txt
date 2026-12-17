@@ -1,11 +1,17 @@
+
+<!-- This file is for AI agents and LLMs to quickly understand the portfolio, projects, and key links. -->
+
 # Pardeep Sharma - Frontend Developer Portfolio
 
 > Frontend Developer specializing in React.js, Next.js, TypeScript, and Tailwind CSS.
 
 ## Projects
-- **Velvet Spark**: Full-stack artificial jewelry e-commerce platform built with Next.js, TypeScript, Tailwind CSS, and Supabase.
-- **Internet Security Visualizer (ISV)**: OSINT cybersecurity dashboard built with Next.js, TypeScript, and Shodan API.
-- **Verna Genomics**: Interactive biotechnology showcase landing page built with Next.js and Framer Motion.
+- [Craftume](https://craftume.vercel.app): Full-stack AI-powered resume builder and real-time ATS scoring SaaS web application built with Next.js, React, TypeScript, Tailwind CSS, Framer Motion, Redux Toolkit, Supabase, and Google Gemini API.
+- [Velvet Spark](https://velvet-spark.vercel.app): Full-stack artificial jewelry e-commerce platform built with Next.js, TypeScript, Tailwind CSS, and Supabase.
+- [Internet Security Visualizer (ISV)](https://internet-security-visualizer.vercel.app): OSINT cybersecurity dashboard built with Next.js, TypeScript, and Shodan API.
+- [Verna Genomics](https://verna-genomics.vercel.app): Interactive biotechnology showcase landing page built with Next.js and Framer Motion.
 
 ## Links
-- Portfolio: https://pardeep-sharma-portfolio.vercel.app
+- [Portfolio](https://pardeep-sharma-portfolio.vercel.app)
+- [GitHub](https://github.com/Pardeepsharma01)
+- [Linkedin](https://www.linkedin.com/in/pardeepsharma01)
